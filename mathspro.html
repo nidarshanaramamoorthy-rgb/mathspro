@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profit Optimiser for Small Industries</title>
+<meta name="claude:search" content="A linear programming tool for small-scale industries. Enter products, profit per unit and resource limits to get the profit-maximising production plan, a graphical-method chart, shadow prices and a 1,000-run Monte Carlo demand simulation. Similar to an Excel Solver product mix model; sample data is a snack-making unit.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<h1>Profit optimiser for small industries</h1>
+<p class="sub">Enter your products and resource limits. The tool uses the Simplex method of linear programming to find the production plan with the highest profit. Sample data is a snack-making unit; replace it with your own.</p>
+<div class="grid">
+<div>
+<div class="card" id="inputs"></div>
+</div>
+<div>
+<div class="card hero" id="hero"></div>
+<div class="card scroll" id="plan"></div>
+<div class="card" id="gwrap"><h2>Graphical method</h2><canvas id="g" style="height:340px"></canvas><div class="legend" id="glegend"></div></div>
+<div class="card">
+<h2>Demand uncertainty (Monte Carlo)</h2>
+<p class="note" style="margin-top:0">Each run draws a random demand between the min and max you entered, caps production at that demand, and re-solves the model.</p>
+<div class="bar"><button class="pri" id="mcbtn">Run 1,000 simulations</button></div>
+<div id="mcout"></div>
+</div>
+</div>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
